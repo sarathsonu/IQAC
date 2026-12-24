@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { RefreshCw, X } from 'lucide-react';
+import { Pencil, RefreshCw, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
+import EditProfileModal from '../components/EditProfileModal';
 import PortalLayout from '../components/PortalLayout';
 import { useAuth } from '../context/AuthContext';
 import { buildStaffNavItems, STAFF_ROUTE_MAP } from '../utils/staffNav';
@@ -10,6 +11,8 @@ export default function StaffProfile() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [showModal, setShowModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [profileNotice, setProfileNotice] = useState('');
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -65,6 +68,11 @@ export default function StaffProfile() {
       onSelectNav={(key) => navigate(STAFF_ROUTE_MAP[key])}
     >
       <div className="max-w-[900px] mx-auto space-y-5">
+        {profileNotice && (
+          <div className="rounded-[8px] border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-[13px] text-emerald-800">
+            {profileNotice}
+          </div>
+        )}
         {/* Profile Header Card */}
         <div className="bg-white border border-[#e2e8f0] rounded-[12px] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -82,18 +90,28 @@ export default function StaffProfile() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setShowModal(true);
-              setError('');
-              setMessage('');
-            }}
-            className="inline-flex items-center gap-2 rounded-[8px] bg-[#4b00fb] hover:bg-[#3f00d4] px-4 py-2.5 text-[13px] font-medium text-white cursor-pointer self-start sm:self-auto"
-          >
-            <RefreshCw className="w-4 h-4" />
-            <span>Change Password</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={() => setShowEditModal(true)}
+              className="inline-flex items-center gap-2 rounded-[8px] border border-[#e2e8f0] bg-white hover:bg-[#f8fafc] px-4 py-2.5 text-[13px] font-medium text-[#0f172a] cursor-pointer"
+            >
+              <Pencil className="w-4 h-4 text-[#475569]" />
+              <span>Edit Profile</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setShowModal(true);
+                setError('');
+                setMessage('');
+              }}
+              className="inline-flex items-center gap-2 rounded-[8px] bg-[#4b00fb] hover:bg-[#3f00d4] px-4 py-2.5 text-[13px] font-medium text-white cursor-pointer"
+            >
+              <RefreshCw className="w-4 h-4" />
+              <span>Change Password</span>
+            </button>
+          </div>
         </div>
 
         {/* Profile Details Card */}
@@ -157,6 +175,17 @@ export default function StaffProfile() {
           </div>
         </div>
       </div>
+
+      {/* Edit Profile Modal */}
+      {showEditModal && (
+        <EditProfileModal
+          onClose={() => setShowEditModal(false)}
+          onSaved={(msg) => {
+            setProfileNotice(msg);
+            setTimeout(() => setProfileNotice(''), 3000);
+          }}
+        />
+      )}
 
       {/* Change Password Modal */}
       {showModal && (

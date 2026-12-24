@@ -20,6 +20,7 @@ export default function CoordinatorMasterDashboard() {
   const [data, setData] = useState(null);
   const [search, setSearch] = useState('');
   const [department, setDepartment] = useState('ALL');
+  const [completionFilter, setCompletionFilter] = useState('ALL');
   const [sortOrder, setSortOrder] = useState('HIGH_TO_LOW');
   const [exportNotice, setExportNotice] = useState('');
 
@@ -55,12 +56,23 @@ export default function CoordinatorMasterDashboard() {
         f.full_name?.toLowerCase().includes(q) ||
         f.employee_id?.toLowerCase().includes(q);
       const matchesDept = department === 'ALL' || f.department === department;
-      return matchesQ && matchesDept;
+      let matchesCompletion = true;
+      if (completionFilter === 'OVERDUE') {
+        matchesCompletion = (f.overdue || 0) > 0 || f.status === 'Overdue';
+      } else if (completionFilter === 'PENDING') {
+        matchesCompletion = (f.pending || 0) > 0 || f.status === 'Pending';
+      } else if (completionFilter === 'TO_BE_REVIEWED') {
+        matchesCompletion =
+          f.status === 'In Progress' || f.status === 'To be reviewed';
+      } else if (completionFilter === 'COMPLETED') {
+        matchesCompletion = f.status === 'Completed' || f.pct === 100;
+      }
+      return matchesQ && matchesDept && matchesCompletion;
     });
     return [...list].sort((a, b) =>
       sortOrder === 'HIGH_TO_LOW' ? b.pct - a.pct : a.pct - b.pct
     );
-  }, [faculty, search, department, sortOrder]);
+  }, [faculty, search, department, completionFilter, sortOrder]);
 
   const total = Math.max(kpis.total_assigned, 1);
   const completedW = (kpis.completed / total) * 100;
@@ -108,7 +120,7 @@ export default function CoordinatorMasterDashboard() {
               className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#e2e8f0] bg-white hover:bg-[#f8fafc] px-3.5 py-2 text-[12px] font-medium text-[#0f172a] cursor-pointer"
             >
               <Building2 className="w-4 h-4 text-[#475569]" />
-              <span>Department-Wise Progress</span>
+              <span>Specialisation-wise Audit Progress</span>
             </button>
             <button
               type="button"
@@ -231,6 +243,17 @@ export default function CoordinatorMasterDashboard() {
                     {d}
                   </option>
                 ))}
+              </select>
+              <select
+                value={completionFilter}
+                onChange={(e) => setCompletionFilter(e.target.value)}
+                className="rounded-[8px] border border-[#e2e8f0] bg-white px-3 py-1.5 text-[12px] text-[#0f172a] focus:border-[#4b00fb] focus:outline-none"
+              >
+                <option value="ALL">Completion: All</option>
+                <option value="OVERDUE">Overdue</option>
+                <option value="PENDING">Pending</option>
+                <option value="TO_BE_REVIEWED">To be reviewed</option>
+                <option value="COMPLETED">Completed</option>
               </select>
               <select
                 value={sortOrder}

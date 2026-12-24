@@ -192,7 +192,7 @@ export default function DeanApprovals() {
     <PortalLayout
       title="Second-Level Approvals & Audit Trail"
       workspaceLabel="Dean Oversight"
-      navItems={buildDeanNavItems(pendingList.length)}
+      navItems={buildDeanNavItems()}
       activeKey="pending-approvals"
       onSelectNav={(key) => navigate(DEAN_ROUTE_MAP[key])}
       brandBgClass="bg-[#16a6a0]"

@@ -52,7 +52,7 @@ export default function DeanRejectedDocuments() {
     <PortalLayout
       title="Rejected & Returned Documents"
       workspaceLabel="Dean Oversight"
-      navItems={buildDeanNavItems(awaitingReview)}
+      navItems={buildDeanNavItems()}
       activeKey="rejected"
       onSelectNav={(key) => navigate(DEAN_ROUTE_MAP[key])}
       brandBgClass="bg-[#16a6a0]"

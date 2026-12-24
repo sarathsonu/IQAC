@@ -178,6 +178,22 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
+  const updateProfile = async (updates) => {
+    if (user?.isDemo) {
+      const updated = { ...user, ...updates };
+      sessionStorage.setItem('iqac_user', JSON.stringify(updated));
+      setUser(updated);
+      return updated;
+    }
+    const { data } = await api.patch('/auth/me/', updates);
+    const store = localStorage.getItem('access_token')
+      ? localStorage
+      : sessionStorage;
+    store.setItem('iqac_user', JSON.stringify(data));
+    setUser(data);
+    return data;
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -188,6 +204,7 @@ export function AuthProvider({ children }) {
         login,
         register,
         demoPreviewLogin,
+        updateProfile,
         logout,
       }}
     >

@@ -65,7 +65,7 @@ export default function DeanApprovalHistory() {
     <PortalLayout
       title="Two-Level Approval History"
       workspaceLabel="Dean Oversight"
-      navItems={buildDeanNavItems(awaitingReview)}
+      navItems={buildDeanNavItems()}
       activeKey="history"
       onSelectNav={(key) => navigate(DEAN_ROUTE_MAP[key])}
       brandBgClass="bg-[#16a6a0]"

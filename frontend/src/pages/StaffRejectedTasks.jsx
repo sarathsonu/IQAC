@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertCircle, Upload } from 'lucide-react';
+import { Upload } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import PortalLayout from '../components/PortalLayout';
@@ -32,14 +32,6 @@ export default function StaffRejectedTasks() {
       onSelectNav={(key) => navigate(STAFF_ROUTE_MAP[key])}
     >
       <div className="max-w-[1200px] mx-auto space-y-4">
-        <div className="rounded-[12px] border border-[#fecaca] bg-[#fef2f2] px-4 py-3 flex items-center gap-2.5 text-[13px] text-[#991b1b]">
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>
-            Tasks listed here were returned by the IQAC Coordinator or Dean. Review the rejection
-            reason and upload a corrected document.
-          </span>
-        </div>
-
         <div className="bg-white border border-[#e2e8f0] rounded-[12px] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-[13px]">

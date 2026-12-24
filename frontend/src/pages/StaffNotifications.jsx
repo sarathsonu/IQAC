@@ -5,6 +5,7 @@ import {
   ClipboardList,
   Clock,
   Info,
+  Trash2,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
@@ -26,7 +27,13 @@ export default function StaffNotifications() {
   useEffect(() => {
     api
       .get('/staff/notifications/')
-      .then((res) => setItems(res.data.results || []))
+      .then((res) => {
+        const results = res.data.results || [];
+        setItems(results);
+        if (results.some((n) => !n.is_read)) {
+          api.post('/staff/notifications/mark-all-read/').catch(() => {});
+        }
+      })
       .catch(() => setItems([]));
   }, []);
 
@@ -41,27 +48,48 @@ export default function StaffNotifications() {
     }
   };
 
+  const handleClearAll = async () => {
+    setItems([]);
+    try {
+      await api.delete('/staff/notifications/');
+    } catch {
+      // Keep optimistic UI state
+    }
+  };
+
   return (
     <PortalLayout
       title="Notifications"
       workspaceLabel="Faculty Workspace"
-      navItems={buildStaffNavItems({ unread: unreadCount }, 'notifications')}
+      navItems={buildStaffNavItems({ unread: 0 }, 'notifications')}
       activeKey="notifications"
       onSelectNav={(key) => navigate(STAFF_ROUTE_MAP[key])}
-      unreadNotifications={unreadCount}
+      unreadNotifications={0}
     >
       <div className="max-w-[960px] mx-auto space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <p className="text-[13px] text-[#475569]">
             You have {unreadCount} unread audit notifications.
           </p>
-          <button
-            type="button"
-            onClick={handleMarkAllRead}
-            className="rounded-[8px] border border-[#e2e8f0] bg-white hover:bg-[#f8fafc] px-3.5 py-2 text-[12px] font-medium text-[#4b00fb] cursor-pointer"
-          >
-            Mark all as read
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleMarkAllRead}
+              disabled={!items.length}
+              className="rounded-[8px] border border-[#e2e8f0] bg-white hover:bg-[#f8fafc] disabled:opacity-50 px-3.5 py-2 text-[12px] font-medium text-[#4b00fb] cursor-pointer"
+            >
+              Mark all as read
+            </button>
+            <button
+              type="button"
+              onClick={handleClearAll}
+              disabled={!items.length}
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#fecaca] bg-white hover:bg-[#fef2f2] disabled:opacity-50 px-3.5 py-2 text-[12px] font-medium text-[#dc2626] cursor-pointer"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Clear All</span>
+            </button>
+          </div>
         </div>
 
         <div className="bg-white border border-[#e2e8f0] rounded-[12px] divide-y divide-[#e2e8f0] overflow-hidden">

@@ -293,6 +293,10 @@ class StaffNotificationListView(APIView):
             status=status.HTTP_200_OK,
         )
 
+    def delete(self, request):
+        AuditNotification.objects.filter(user=request.user).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
 
 class StaffNotificationMarkAllReadView(APIView):
     """Marks all notifications as read for the logged-in Staff member."""
@@ -534,6 +538,9 @@ class DeanDashboardView(APIView):
                     'badge': f'{faculty_count} Faculty',
                     'summary': f'{dept_count} departments · {overdue_tasks} overdue tasks requiring follow-up',
                 },
+                'unread_notifications': AuditNotification.objects.filter(
+                    user=request.user, is_read=False
+                ).count(),
             },
             status=status.HTTP_200_OK,
         )
@@ -1045,6 +1052,10 @@ class CoordinatorNotificationListView(APIView):
             status=status.HTTP_200_OK,
         )
 
+    def delete(self, request):
+        AuditNotification.objects.filter(user=request.user).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
     def post(self, request):
         notif_id = request.data.get('id')
         if notif_id:
@@ -1053,6 +1064,10 @@ class CoordinatorNotificationListView(APIView):
             AuditNotification.objects.filter(user=request.user, is_read=False).update(is_read=True)
         unread = AuditNotification.objects.filter(user=request.user, is_read=False).count()
         return Response({'unread_count': unread}, status=status.HTTP_200_OK)
+
+    def delete(self, request):
+        AuditNotification.objects.filter(user=request.user).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class CoordinatorSettingsView(APIView):
@@ -1138,6 +1153,15 @@ class CoordinatorApprovalDecisionView(APIView):
                 action=ApprovalHistoryLog.ACTION_APPROVED,
                 comment=doc.coordinator_comment,
             )
+            for dean_user in User.objects.filter(role=User.ROLE_DEAN, is_active=True):
+                AuditNotification.objects.create(
+                    user=dean_user,
+                    title=f'Ready for Dean Review: {doc.file_name}',
+                    description=f'Forwarded by {actor}: {doc.coordinator_comment}',
+                    sender_label=actor,
+                    category=AuditNotification.CATEGORY_ASSIGNED,
+                    action_route='/dean/approvals',
+                )
         elif decision == 'reject':
             reason = comment or 'Returned for corrections.'
             if doc.drive_file_id:
@@ -1514,6 +1538,35 @@ class DeanRejectedDocumentsView(APIView):
         )
 
 
+class DeanNotificationListView(APIView):
+    """Lists notifications for the Dean and supports marking read or clearing all."""
+
+    permission_classes = [IsDeanOrAdmin]
+
+    def get(self, request):
+        items = AuditNotification.objects.filter(user=request.user)
+        return Response(
+            {
+                'unread_count': items.filter(is_read=False).count(),
+                'results': AuditNotificationSerializer(items, many=True).data,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+    def post(self, request):
+        notif_id = request.data.get('id')
+        if notif_id:
+            AuditNotification.objects.filter(user=request.user, id=notif_id).update(is_read=True)
+        else:
+            AuditNotification.objects.filter(user=request.user, is_read=False).update(is_read=True)
+        unread = AuditNotification.objects.filter(user=request.user, is_read=False).count()
+        return Response({'unread_count': unread}, status=status.HTTP_200_OK)
+
+    def delete(self, request):
+        AuditNotification.objects.filter(user=request.user).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
 class DeanApprovalHistoryView(APIView):
     """Chronological two-level approval history log for Deans."""
 
@@ -1559,6 +1612,35 @@ class DeanApprovalHistoryView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+class DeanNotificationListView(APIView):
+    """Lists notifications for the Dean and supports marking read or clearing all."""
+
+    permission_classes = [IsDeanOrAdmin]
+
+    def get(self, request):
+        items = AuditNotification.objects.filter(user=request.user)
+        return Response(
+            {
+                'unread_count': items.filter(is_read=False).count(),
+                'results': AuditNotificationSerializer(items, many=True).data,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+    def post(self, request):
+        notif_id = request.data.get('id')
+        if notif_id:
+            AuditNotification.objects.filter(user=request.user, id=notif_id).update(is_read=True)
+        else:
+            AuditNotification.objects.filter(user=request.user, is_read=False).update(is_read=True)
+        unread = AuditNotification.objects.filter(user=request.user, is_read=False).count()
+        return Response({'unread_count': unread}, status=status.HTTP_200_OK)
+
+    def delete(self, request):
+        AuditNotification.objects.filter(user=request.user).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class DeanCoordinatorStatusView(APIView):
@@ -1760,3 +1842,32 @@ class DeanFacultyStatusView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+class DeanNotificationListView(APIView):
+    """Lists notifications for the Dean and supports marking read or clearing all."""
+
+    permission_classes = [IsDeanOrAdmin]
+
+    def get(self, request):
+        items = AuditNotification.objects.filter(user=request.user)
+        return Response(
+            {
+                'unread_count': items.filter(is_read=False).count(),
+                'results': AuditNotificationSerializer(items, many=True).data,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+    def post(self, request):
+        notif_id = request.data.get('id')
+        if notif_id:
+            AuditNotification.objects.filter(user=request.user, id=notif_id).update(is_read=True)
+        else:
+            AuditNotification.objects.filter(user=request.user, is_read=False).update(is_read=True)
+        unread = AuditNotification.objects.filter(user=request.user, is_read=False).count()
+        return Response({'unread_count': unread}, status=status.HTTP_200_OK)
+
+    def delete(self, request):
+        AuditNotification.objects.filter(user=request.user).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)

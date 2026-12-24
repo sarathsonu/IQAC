@@ -25,6 +25,8 @@ import DeanApprovedDocuments from './pages/DeanApprovedDocuments';
 import DeanCoordinatorStatus from './pages/DeanCoordinatorStatus';
 import DeanDashboard from './pages/DeanDashboard';
 import DeanFacultyStatus from './pages/DeanFacultyStatus';
+import DeanNotifications from './pages/DeanNotifications';
+import DeanProfile from './pages/DeanProfile';
 import DeanRejectedDocuments from './pages/DeanRejectedDocuments';
 import ForgotPassword from './pages/ForgotPassword';
 import Login from './pages/Login';
@@ -336,6 +338,22 @@ export default function App() {
             element={
               <ProtectedRoute allowedRoles={['DEAN', 'ADMIN']}>
                 <DeanApprovalHistory />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dean/notifications"
+            element={
+              <ProtectedRoute allowedRoles={['DEAN', 'ADMIN']}>
+                <DeanNotifications />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dean/profile"
+            element={
+              <ProtectedRoute allowedRoles={['DEAN', 'ADMIN']}>
+                <DeanProfile />
               </ProtectedRoute>
             }
           />

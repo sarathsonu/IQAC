@@ -67,12 +67,40 @@ class LoginView(APIView):
 
 
 class MeView(APIView):
-    """Returns the currently authenticated user's profile."""
+    """Returns or updates the currently authenticated user's profile."""
 
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
         return Response(UserSerializer(request.user).data, status=status.HTTP_200_OK)
+
+    def patch(self, request):
+        user = request.user
+        allowed_fields = (
+            'full_name',
+            'email',
+            'phone',
+            'department',
+            'designation',
+            'employee_id',
+        )
+        new_email = (request.data.get('email') or '').strip().lower()
+        if new_email and new_email != user.email:
+            if User.objects.filter(email=new_email).exclude(pk=user.pk).exists():
+                return Response(
+                    {'detail': 'A user with this email already exists.'},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+        for field in allowed_fields:
+            if field in request.data and request.data[field] is not None:
+                setattr(user, field, str(request.data[field]).strip())
+
+        user.save()
+        return Response(UserSerializer(user).data, status=status.HTTP_200_OK)
+
+    def put(self, request):
+        return self.patch(request)
 
 
 class ChangePasswordView(APIView):

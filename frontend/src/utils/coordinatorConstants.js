@@ -6,11 +6,10 @@ export const DEPARTMENTS = [
 ];
 
 export const DESIGNATIONS = [
+  'Associate Professor/PoP',
   'Assistant Professor',
-  'Associate Professor',
-  'Associate Professor of Practice',
   'Instructor',
-  'Academic Admin',
+  'Department Admin',
 ];
 
 export const NAAC_CRITERIA_LIST = [

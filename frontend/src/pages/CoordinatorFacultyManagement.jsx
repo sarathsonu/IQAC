@@ -11,6 +11,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
 import PortalLayout from '../components/PortalLayout';
+import { DESIGNATIONS } from '../utils/coordinatorConstants';
 import {
   buildCoordinatorNavItems,
   COORDINATOR_ROUTE_MAP,
@@ -49,8 +50,11 @@ export default function CoordinatorFacultyManagement() {
   const designations = useMemo(
     () =>
       Array.from(
-        new Set(faculty.map((f) => f.designation).filter(Boolean))
-      ).sort(),
+        new Set([
+          ...DESIGNATIONS,
+          ...faculty.map((f) => f.designation).filter(Boolean),
+        ])
+      ),
     [faculty]
   );
 

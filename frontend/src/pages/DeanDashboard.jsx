@@ -106,7 +106,8 @@ export default function DeanDashboard() {
 
   const kpis = data?.kpis || DEMO_DEAN_DATA.kpis;
 
-  const navItems = buildDeanNavItems(kpis.awaiting_dean_review);
+  const unreadNotifications = data?.unread_notifications ?? 0;
+  const navItems = buildDeanNavItems(unreadNotifications, 'dashboard');
 
   // 4-segment donut math
   const total = Math.max(kpis.total_tasks, 1);
@@ -126,6 +127,7 @@ export default function DeanDashboard() {
       onSelectNav={(key) => navigate(DEAN_ROUTE_MAP[key])}
       brandBgClass="bg-[#16a6a0]"
       avatarClass="bg-[#16a6a0] text-white"
+      unreadNotifications={unreadNotifications}
     >
       <div className="max-w-[1200px] mx-auto space-y-5">
         {/* Header Row */}

@@ -40,7 +40,7 @@ export default function CoordinatorDepartmentProgress() {
 
   return (
     <PortalLayout
-      title="Department-Wise Progress"
+      title="Specialisation-wise Audit Progress"
       workspaceLabel="Coordinator Admin"
       navItems={navItems}
       activeKey="master"
@@ -76,7 +76,7 @@ export default function CoordinatorDepartmentProgress() {
         {/* Department Comparison Bar Chart */}
         <div className="bg-white border border-[#e2e8f0] rounded-[12px] p-5 space-y-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
           <h2 className="text-[14px] font-semibold text-[#0f172a]">
-            Department Completion Comparison
+            Specialisation Completion Comparison
           </h2>
           {departments.length > 0 ? (
             <div className="space-y-3">

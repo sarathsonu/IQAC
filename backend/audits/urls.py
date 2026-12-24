@@ -24,6 +24,7 @@ from .views import (
     DeanCoordinatorStatusView,
     DeanDashboardView,
     DeanFacultyStatusView,
+    DeanNotificationListView,
     DeanRejectedDocumentsView,
     StaffDashboardView,
     StaffDocumentDetailView,
@@ -71,4 +72,5 @@ urlpatterns = [
     path('dean/coordinator-status/', DeanCoordinatorStatusView.as_view(), name='dean-coordinator-status'),
     path('dean/coordinator-status/follow-up/', DeanCoordinatorFollowUpView.as_view(), name='dean-coordinator-follow-up'),
     path('dean/faculty-status/', DeanFacultyStatusView.as_view(), name='dean-faculty-status'),
+    path('dean/notifications/', DeanNotificationListView.as_view(), name='dean-notifications'),
 ]

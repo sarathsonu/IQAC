@@ -77,7 +77,7 @@ export default function DeanApprovedDocuments() {
     <PortalLayout
       title="Approved Documents"
       workspaceLabel="Dean Oversight"
-      navItems={buildDeanNavItems(awaitingReview)}
+      navItems={buildDeanNavItems()}
       activeKey="approved"
       onSelectNav={(key) => navigate(DEAN_ROUTE_MAP[key])}
       brandBgClass="bg-[#16a6a0]"
@@ -85,20 +85,14 @@ export default function DeanApprovedDocuments() {
     >
       <div className="max-w-[1200px] mx-auto space-y-5">
         {/* Header Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h2 className="text-[18px] font-bold text-[#0f172a]">
-              Double-Approved NAAC Repository
-            </h2>
-            <p className="text-[13px] text-[#64748b] mt-0.5">
-              Verified submissions signed off by both the Audit Coordinator and
-              the Dean ({approvedCount} of {totalTasks} tasks).
-            </p>
-          </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#dcfce7] text-[#15803d] px-3.5 py-1.5 text-[12px] font-semibold self-start sm:self-auto">
-            <CheckCircle2 className="w-4 h-4" />
-            <span>{approvedCount} Fully Approved</span>
-          </span>
+        <div>
+          <h2 className="text-[18px] font-bold text-[#0f172a]">
+            Double-Approved NAAC Repository
+          </h2>
+          <p className="text-[13px] text-[#64748b] mt-0.5">
+            Verified submissions signed off by both the Audit Coordinator and
+            the Dean ({approvedCount} of {totalTasks} tasks).
+          </p>
         </div>
 
         {/* Filter Bar */}
@@ -228,6 +222,15 @@ export default function DeanApprovedDocuments() {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="border-t border-[#e2e8f0] bg-[#f8fafc] px-4 py-3 flex items-center justify-between text-[12px] text-[#64748b]">
+            <span>
+              Showing {filtered.length} of {approvedCount} records
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#15803d]">
+              <CheckCircle2 className="w-4 h-4" />
+              <span>{approvedCount} Fully Approved</span>
+            </span>
           </div>
         </div>
       </div>

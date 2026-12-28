@@ -1,0 +1,757 @@
+[
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$MX05hdaRrltco92tRPksr5$34slW4FJqOlAwmgsBerk4od98sB0AQi4u+fT8xfUbXs=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "92989",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-23T06:05:49.453Z",
+    "login_id": "92989",
+    "email": "varun-des@dsu.edu.in",
+    "full_name": "Mr.Varun Chilamakuri",
+    "role": "COORDINATOR",
+    "department": "SDDT",
+    "designation": "",
+    "employee_id": "",
+    "phone": "",
+    "created_by": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$Muc14UJQKwKyzoNzZZOE0w$jjGzPUAFfKlIN/sPsPXqMF6qtIhhd698o1KH8ZkjjLY=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "95917",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-23T06:32:20.313Z",
+    "login_id": "95917",
+    "email": "sarathprakash-des@dsu.edu.in",
+    "full_name": "Mr. Sarath Prakash",
+    "role": "STAFF",
+    "department": "User Experience Design",
+    "designation": "Assistant Professor",
+    "employee_id": "95917",
+    "phone": "+91 9092529384",
+    "created_by": [
+      "92989"
+    ],
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$hcDxh50ZU3Mdhi5WiRpxnD$lZBGnIUAdtOPErHo99MryRIte3evUkr1DeYKRJNPCbU=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "9353",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-23T10:58:01.766Z",
+    "login_id": "9353",
+    "email": "komala-des@dsu.edu.in",
+    "full_name": "Ms. Komala DS",
+    "role": "STAFF",
+    "department": "User Experience Design",
+    "designation": "Assistant Professor",
+    "employee_id": "9353",
+    "phone": "+91 8951708801",
+    "created_by": [
+      "92989"
+    ],
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$9agRg4frxV2MHjinyyPmP4$+z2uwVPFT32xy1z9n9HkpSuolCfKw9N10AiCiDf/x9k=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "95887",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-23T11:01:18.689Z",
+    "login_id": "95887",
+    "email": "sharath.s-des@dsu.edu.in",
+    "full_name": "Sharath Shirsi",
+    "role": "STAFF",
+    "department": "Product Design",
+    "designation": "Assistant Professor",
+    "employee_id": "95887",
+    "phone": "+91 9844638182",
+    "created_by": [
+      "92989"
+    ],
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$DpA5hsO3LZyYWdKZJfjFCH$egQeqNhGPcP1KmTOfxRx0E5lolzfGNqCgSnFT2NMu04=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "92903",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-23T11:03:39.710Z",
+    "login_id": "92903",
+    "email": "vivek-des@dsu.edu.in",
+    "full_name": "Vivek Ashok Wallabhdas",
+    "role": "STAFF",
+    "department": "Animation and VFX",
+    "designation": "Associate Professor of Practice",
+    "employee_id": "92903",
+    "phone": "+91 8800093987",
+    "created_by": [
+      "92989"
+    ],
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$HVcAqucnEqQWqYX613xFy4$V+8pteKenS+tFd3U5WKx9Om1qf3FSgGswVN7aj9dQuI=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "95168",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-23T11:08:19.174Z",
+    "login_id": "95168",
+    "email": "swapnil-des@dsu.edu.in",
+    "full_name": "Swapnil T Gaikwad",
+    "role": "STAFF",
+    "department": "Animation and VFX",
+    "designation": "Associate Professor of Practice",
+    "employee_id": "95168",
+    "phone": "+91 9663823092",
+    "created_by": [
+      "92989"
+    ],
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$NHCJ0CZgFxXUath5ZtdsQX$VL09JqLnOvPAHE4YTcBjmVXh2LO3fwFBYzZ6o1hhMVg=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "92430",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-23T11:11:38.991Z",
+    "login_id": "92430",
+    "email": "rashmi-des@dsu.edu.in",
+    "full_name": "Rashmi Kulkarni",
+    "role": "STAFF",
+    "department": "Product Design",
+    "designation": "Academic Admin",
+    "employee_id": "92430",
+    "phone": "+91 9686124016",
+    "created_by": [
+      "92989"
+    ],
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$MNReM1Oa0VDb66n1gxCZXX$Rel/uNwWQwXVLele40rhIeAoqUubOKQRTbuWDcgZ9aM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "94755",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-24T02:52:25.130Z",
+    "login_id": "94755",
+    "email": "abhinaya.iyer-des@dsu.edu.in",
+    "full_name": "Abhinaya A",
+    "role": "STAFF",
+    "department": "User Experience Design",
+    "designation": "Instructor",
+    "employee_id": "94755",
+    "phone": "+91 9632551832",
+    "created_by": [
+      "92989"
+    ],
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$RuGF56GbrHfP2eFF8CG5kj$X0kSoMHTPWo+fh7Bo5d6l8l7yUhAGx2PMosEVn5/x9M=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "93849",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-24T03:03:05.923Z",
+    "login_id": "93849",
+    "email": "harshitha-des@dsu.edu.in",
+    "full_name": "Harshitha",
+    "role": "STAFF",
+    "department": "Product Design",
+    "designation": "Assistant Professor",
+    "employee_id": "93849",
+    "phone": "+91 9591616760",
+    "created_by": [
+      "92989"
+    ],
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$J05wNT11eVNeudDcLzgQL8$s1KdsJRG7XpDna3+Tk73f+2U7hIQ9xlEXH5rE9WmKoM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "95896",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-24T03:10:22.051Z",
+    "login_id": "95896",
+    "email": "chandana-des@dsu.edu.in",
+    "full_name": "Chandana p",
+    "role": "STAFF",
+    "department": "Game Design",
+    "designation": "Assistant Professor",
+    "employee_id": "95896",
+    "phone": "+91 9164759047",
+    "created_by": [
+      "92989"
+    ],
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$t09UW0tmWS9jxpgfGnEVPw$44OcB9JnDMrEtK4Snvjd8/Yt68wjNF4bLyEoXLkOcIc=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "92141",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-24T04:03:24.599Z",
+    "login_id": "92141",
+    "email": "dinesh-des@dsu.edu.in",
+    "full_name": "Mr.Dinesh Hosahalli Kulkarni",
+    "role": "DEAN",
+    "department": "",
+    "designation": "",
+    "employee_id": "",
+    "phone": "",
+    "created_by": null,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "audits.audittask",
+  "pk": 2,
+  "fields": {
+    "task_code": "IQAC-101",
+    "title": "SKILL ORIENTATION COURSES LIST",
+    "criterion": "Criterion V",
+    "sub_criterion": "3",
+    "description": "prepare a report on SKILL ORIENTATION COURSES LIST , plz check the details shared in the mail",
+    "instructions": "plz create as per the template",
+    "assigned_to": [
+      "95917"
+    ],
+    "assigned_by": "Mr.Varun Chilamakuri",
+    "assigned_date": "2026-12-23",
+    "department": "User Experience Design",
+    "due_date": "2026-12-24",
+    "priority": "HIGH",
+    "status": "COMPLETED",
+    "required_documents": [
+      "PDF formate"
+    ],
+    "created_at": "2026-12-23T08:54:28.999Z"
+  }
+},
+{
+  "model": "audits.audittask",
+  "pk": 3,
+  "fields": {
+    "task_code": "IQAC-102",
+    "title": "SKILL ORIENTATION COURSES LIST",
+    "criterion": "Criterion III",
+    "sub_criterion": "2",
+    "description": "asdfghjkl",
+    "instructions": "sdfgh",
+    "assigned_to": [
+      "95917"
+    ],
+    "assigned_by": "Mr.Varun Chilamakuri",
+    "assigned_date": "2026-12-23",
+    "department": "User Experience Design",
+    "due_date": "2026-12-25",
+    "priority": "HIGH",
+    "status": "PENDING",
+    "required_documents": [
+      "PDF"
+    ],
+    "created_at": "2026-12-23T09:47:32.499Z"
+  }
+},
+{
+  "model": "audits.auditdocument",
+  "pk": 5,
+  "fields": {
+    "file_name": "Faculty retention rate - retained 3 years.rtf-compressed.pdf",
+    "criterion": "Criterion V",
+    "file_format": "PDF",
+    "file_size_label": "0.4 MB",
+    "uploaded_by": [
+      "95917"
+    ],
+    "task": 2,
+    "drive_file_id": "1mHKms12W_e7rTtbbK2M-sCaphjawXp8n",
+    "web_view_link": "https://drive.google.com/file/d/1mHKms12W_e7rTtbbK2M-sCaphjawXp8n/view?usp=drivesdk",
+    "extracted_metrics": {
+      "file_type": "pdf",
+      "parsed": true,
+      "page_count": 6,
+      "table_count": 6,
+      "character_count": 4848
+    },
+    "approval_status": "APPROVED",
+    "coordinator_comment": "Verified against NAAC criteria. Forwarded to Dean.",
+    "coordinator_reviewed_by": "Mr.Varun Chilamakuri",
+    "coordinator_reviewed_at": "2026-12-23T09:46:22.596Z",
+    "dean_comment": "Final sign-off granted.",
+    "dean_reviewed_by": "Mr.Dinesh Hosahalli Kulkarni",
+    "dean_reviewed_at": "2026-12-24T05:49:46.736Z",
+    "uploaded_at": "2026-12-23T09:34:01.728Z"
+  }
+},
+{
+  "model": "audits.auditdocument",
+  "pk": 8,
+  "fields": {
+    "file_name": "Prateesh-CIA_Professional Elective III_ AI Applications in Design - Assignment.pdf",
+    "criterion": "Criterion III",
+    "file_format": "PDF",
+    "file_size_label": "1.1 MB",
+    "uploaded_by": [
+      "95917"
+    ],
+    "task": 3,
+    "drive_file_id": "",
+    "web_view_link": "",
+    "extracted_metrics": {
+      "file_type": "pdf",
+      "parsed": true,
+      "page_count": 31,
+      "table_count": 16,
+      "character_count": 8456
+    },
+    "approval_status": "REJECTED",
+    "coordinator_comment": "not correct",
+    "coordinator_reviewed_by": "Mr.Varun Chilamakuri",
+    "coordinator_reviewed_at": "2026-12-23T10:11:09.452Z",
+    "dean_comment": "",
+    "dean_reviewed_by": "",
+    "dean_reviewed_at": null,
+    "uploaded_at": "2026-12-23T09:57:30.453Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "95917"
+    ],
+    "title": "New task assigned: SKILL ORIENTATION COURSES LIST",
+    "description": "Criterion V · Due 2026-12-24",
+    "sender_label": "Mr.Varun Chilamakuri",
+    "category": "ASSIGNED",
+    "action_route": "/staff/tasks/IQAC-101",
+    "is_read": true,
+    "created_at": "2026-12-23T08:54:29.005Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 5,
+  "fields": {
+    "user": [
+      "92989"
+    ],
+    "title": "New Document Submitted by Mr. Sarath Prakash",
+    "description": "Faculty retention rate - retained 3 years.rtf-compressed.pdf uploaded for Criterion V (IQAC-101)",
+    "sender_label": "Mr. Sarath Prakash",
+    "category": "SUCCESS",
+    "action_route": "/coordinator/approvals",
+    "is_read": true,
+    "created_at": "2026-12-23T08:54:49.953Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 6,
+  "fields": {
+    "user": [
+      "95917"
+    ],
+    "title": "Submission Returned: Faculty retention rate - retained 3 years.rtf-compressed.pdf",
+    "description": "Returned by Mr.Varun Chilamakuri: re-do the work its note in proper way. Task has been reassigned for resubmission.",
+    "sender_label": "Mr.Varun Chilamakuri",
+    "category": "ASSIGNED",
+    "action_route": "/staff/tasks",
+    "is_read": true,
+    "created_at": "2026-12-23T09:08:46.055Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 7,
+  "fields": {
+    "user": [
+      "92989"
+    ],
+    "title": "New Document Submitted by Mr. Sarath Prakash",
+    "description": "Faculty retention rate - retained 3 years.rtf-compressed.pdf uploaded for Criterion V (IQAC-101)",
+    "sender_label": "Mr. Sarath Prakash",
+    "category": "SUCCESS",
+    "action_route": "/coordinator/approvals",
+    "is_read": true,
+    "created_at": "2026-12-23T09:15:19.160Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 8,
+  "fields": {
+    "user": [
+      "95917"
+    ],
+    "title": "Submission Returned: Faculty retention rate - retained 3 years.rtf-compressed.pdf",
+    "description": "Returned by Mr.Varun Chilamakuri: its not correct. Task has been reassigned for resubmission.",
+    "sender_label": "Mr.Varun Chilamakuri",
+    "category": "ASSIGNED",
+    "action_route": "/staff/tasks",
+    "is_read": true,
+    "created_at": "2026-12-23T09:16:25.237Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 9,
+  "fields": {
+    "user": [
+      "92989"
+    ],
+    "title": "New Document Submitted by Mr. Sarath Prakash",
+    "description": "Faculty retention rate - retained 3 years.rtf-compressed.pdf uploaded for Criterion V (IQAC-101)",
+    "sender_label": "Mr. Sarath Prakash",
+    "category": "SUCCESS",
+    "action_route": "/coordinator/approvals",
+    "is_read": true,
+    "created_at": "2026-12-23T09:34:01.746Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 10,
+  "fields": {
+    "user": [
+      "95917"
+    ],
+    "title": "New task assigned: SKILL ORIENTATION COURSES LIST",
+    "description": "Criterion III · Due 2026-12-25",
+    "sender_label": "Mr.Varun Chilamakuri",
+    "category": "ASSIGNED",
+    "action_route": "/staff/tasks/IQAC-102",
+    "is_read": true,
+    "created_at": "2026-12-23T09:47:32.507Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 11,
+  "fields": {
+    "user": [
+      "92989"
+    ],
+    "title": "New Document Submitted by Mr. Sarath Prakash",
+    "description": "Faculty retention rate - retained 3 years.rtf-compressed.pdf uploaded for Criterion III (IQAC-102)",
+    "sender_label": "Mr. Sarath Prakash",
+    "category": "SUCCESS",
+    "action_route": "/coordinator/approvals",
+    "is_read": true,
+    "created_at": "2026-12-23T09:47:53.432Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 12,
+  "fields": {
+    "user": [
+      "95917"
+    ],
+    "title": "Submission Returned: Faculty retention rate - retained 3 years.rtf-compressed.pdf",
+    "description": "Returned by Mr.Varun Chilamakuri: not good. Task has been reassigned for resubmission.",
+    "sender_label": "Mr.Varun Chilamakuri",
+    "category": "ASSIGNED",
+    "action_route": "/staff/tasks",
+    "is_read": true,
+    "created_at": "2026-12-23T09:48:17.174Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 13,
+  "fields": {
+    "user": [
+      "92989"
+    ],
+    "title": "New Document Submitted by Mr. Sarath Prakash",
+    "description": "IQAC Audit Dashboard - Architecture & Setup Guide.docx uploaded for Criterion III (IQAC-102)",
+    "sender_label": "Mr. Sarath Prakash",
+    "category": "SUCCESS",
+    "action_route": "/coordinator/approvals",
+    "is_read": true,
+    "created_at": "2026-12-23T09:55:53.993Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 14,
+  "fields": {
+    "user": [
+      "95917"
+    ],
+    "title": "Submission Returned: IQAC Audit Dashboard - Architecture & Setup Guide.docx",
+    "description": "Returned by Mr.Varun Chilamakuri: not the correct file. Task has been reassigned for resubmission.",
+    "sender_label": "Mr.Varun Chilamakuri",
+    "category": "ASSIGNED",
+    "action_route": "/staff/tasks",
+    "is_read": true,
+    "created_at": "2026-12-23T09:56:47.153Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 15,
+  "fields": {
+    "user": [
+      "92989"
+    ],
+    "title": "New Document Submitted by Mr. Sarath Prakash",
+    "description": "Prateesh-CIA_Professional Elective III_ AI Applications in Design - Assignment.pdf uploaded for Criterion III (IQAC-102)",
+    "sender_label": "Mr. Sarath Prakash",
+    "category": "SUCCESS",
+    "action_route": "/coordinator/approvals",
+    "is_read": true,
+    "created_at": "2026-12-23T09:57:30.467Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 16,
+  "fields": {
+    "user": [
+      "95917"
+    ],
+    "title": "Submission Returned: Prateesh-CIA_Professional Elective III_ AI Applications in Design - Assignment.pdf",
+    "description": "Returned by Mr.Varun Chilamakuri: not correct. Task has been reassigned for resubmission.",
+    "sender_label": "Mr.Varun Chilamakuri",
+    "category": "ASSIGNED",
+    "action_route": "/staff/tasks",
+    "is_read": true,
+    "created_at": "2026-12-23T10:11:09.472Z"
+  }
+},
+{
+  "model": "audits.auditnotification",
+  "pk": 17,
+  "fields": {
+    "user": [
+      "95917"
+    ],
+    "title": "Document Fully Approved: Faculty retention rate - retained 3 years.rtf-compressed.pdf",
+    "description": "Final approval granted by Mr.Dinesh Hosahalli Kulkarni: Final sign-off granted.",
+    "sender_label": "Mr.Dinesh Hosahalli Kulkarni",
+    "category": "SUCCESS",
+    "action_route": "/staff/documents",
+    "is_read": true,
+    "created_at": "2026-12-24T05:49:46.750Z"
+  }
+},
+{
+  "model": "audits.naaccriterion",
+  "pk": 1,
+  "fields": {
+    "code": "CR-I",
+    "short_label": "Criterion I",
+    "name": "Curricular Aspects",
+    "weightage_points": 150,
+    "order": 1
+  }
+},
+{
+  "model": "audits.naaccriterion",
+  "pk": 2,
+  "fields": {
+    "code": "CR-II",
+    "short_label": "Criterion II",
+    "name": "Teaching-Learning & Evaluation",
+    "weightage_points": 200,
+    "order": 2
+  }
+},
+{
+  "model": "audits.naaccriterion",
+  "pk": 3,
+  "fields": {
+    "code": "CR-III",
+    "short_label": "Criterion III",
+    "name": "Research, Innovations & Extension",
+    "weightage_points": 250,
+    "order": 3
+  }
+},
+{
+  "model": "audits.naaccriterion",
+  "pk": 4,
+  "fields": {
+    "code": "CR-IV",
+    "short_label": "Criterion IV",
+    "name": "Infrastructure & Learning Resources",
+    "weightage_points": 100,
+    "order": 4
+  }
+},
+{
+  "model": "audits.naaccriterion",
+  "pk": 5,
+  "fields": {
+    "code": "CR-V",
+    "short_label": "Criterion V",
+    "name": "Student Support & Progression",
+    "weightage_points": 140,
+    "order": 5
+  }
+},
+{
+  "model": "audits.naaccriterion",
+  "pk": 6,
+  "fields": {
+    "code": "CR-VI",
+    "short_label": "Criterion VI",
+    "name": "Governance, Leadership & Management",
+    "weightage_points": 100,
+    "order": 6
+  }
+},
+{
+  "model": "audits.naaccriterion",
+  "pk": 7,
+  "fields": {
+    "code": "CR-VII",
+    "short_label": "Criterion VII",
+    "name": "Institutional Values & Best Practices",
+    "weightage_points": 100,
+    "order": 7
+  }
+},
+{
+  "model": "audits.coordinatorsettings",
+  "pk": 1,
+  "fields": {
+    "university_name": "Dayananda Sagar University",
+    "active_naac_cycle": "NAAC Cycle III (AY 2026–27)",
+    "coordinator_name": "Mr.Varun Chilamakuri",
+    "coordinator_login_id": "92989",
+    "auto_deadline_reminders": true,
+    "escalate_overdue_to_hod": true,
+    "updated_at": "2026-12-23T09:22:00.631Z"
+  }
+},
+{
+  "model": "audits.approvalhistorylog",
+  "pk": 4,
+  "fields": {
+    "document": 5,
+    "actor_name": "Mr.Varun Chilamakuri",
+    "actor_role": "COORDINATOR",
+    "action": "approved",
+    "comment": "Verified against NAAC criteria. Forwarded to Dean.",
+    "created_at": "2026-12-23T09:46:22.603Z"
+  }
+},
+{
+  "model": "audits.approvalhistorylog",
+  "pk": 7,
+  "fields": {
+    "document": 8,
+    "actor_name": "Mr.Varun Chilamakuri",
+    "actor_role": "COORDINATOR",
+    "action": "rejected",
+    "comment": "not correct",
+    "created_at": "2026-12-23T10:11:09.465Z"
+  }
+},
+{
+  "model": "audits.approvalhistorylog",
+  "pk": 8,
+  "fields": {
+    "document": 5,
+    "actor_name": "Mr.Dinesh Hosahalli Kulkarni",
+    "actor_role": "DEAN",
+    "action": "approved",
+    "comment": "Final sign-off granted.",
+    "created_at": "2026-12-24T05:49:46.745Z"
+  }
+}
+]
